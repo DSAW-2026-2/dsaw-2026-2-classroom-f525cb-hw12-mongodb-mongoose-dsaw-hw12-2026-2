@@ -1,0 +1,34 @@
+{
+  "name": "HW12 — MongoDB + Mongoose",
+  "homeworkNumber": 12,
+  "structure": {
+    "maxPoints": 20,
+    "requiredFiles": [
+      { "path": "deployment.txt", "description": "Vercel deployment URL", "points": 5 },
+      { "path": ".env.example", "description": "Example env vars without real credentials", "points": 5 }
+    ],
+    "requiredFolders": [
+      { "path": "routes", "description": "Express route files", "points": 5 },
+      { "path": "models", "description": "Mongoose model files", "points": 5 }
+    ]
+  },
+  "quality": {
+    "maxPoints": 20,
+    "checks": ["eslint"]
+  },
+  "deployment": {
+    "maxPoints": 20,
+    "type": "vercel"
+  },
+  "acceptance": {
+    "maxPoints": 40,
+    "sourcePaths": ["models", "routes"],
+    "criteria": [
+      "At least 2 Mongoose models (schemas) are defined — one for each entity in the project's data model",
+      "The two models have a relationship: one model references the other using ObjectId (not just duplicated fields)",
+      "Mongoose validation is used in at least one schema: required, enum, minlength, or similar validators are present",
+      "Sending invalid data to the API (e.g., missing required fields) returns a 400 status with a descriptive error message — not a 500 server crash",
+      "The API connects to MongoDB Atlas and data is actually persisted — restarting the server does not reset data"
+    ]
+  }
+}
